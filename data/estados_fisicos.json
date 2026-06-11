@@ -1,0 +1,18 @@
+[
+  {
+    "tieCodigo": 3,
+    "tieDescricao": "GASOSO"
+  },
+  {
+    "tieCodigo": 1,
+    "tieDescricao": "SEMISSÓLIDO"
+  },
+  {
+    "tieCodigo": 2,
+    "tieDescricao": "LÍQUIDO"
+  },
+  {
+    "tieCodigo": 4,
+    "tieDescricao": "SÓLIDO"
+  }
+]

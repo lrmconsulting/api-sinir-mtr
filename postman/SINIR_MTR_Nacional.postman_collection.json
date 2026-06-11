@@ -1,0 +1,121 @@
+{
+  "info": {
+    "name": "SINIR MTR Nacional - API WS (oficial Swagger)",
+    "_postman_id": "a1b2c3d4-0000-4000-8000-sinir0000003",
+    "description": "Collection da API SINIR MTR Nacional, com corpos EXATOS extraidos do Swagger oficial (admin.sinir.gov.br/api/swagger-ui.html, spec /api/v2/api-docs).\n\nBASE producao: https://admin.sinir.gov.br/api\n\nAUTENTICACAO: POST /autenticar (ou /gettoken, identico). Corpo: { cpfCnpj, senha, unidade }. Resposta de sucesso traz objeto.token + objeto.tipo (Bearer) + objeto.expiraEm. Use no header: Authorization: Bearer <token>. O token expira (campo expiraEm em segundos); renove antes de expirar.\n\nNOTA: A resposta de sucesso documentada usa o envelope { erro, objeto, mensagem }. Algumas telas de Model mostram { erro, mensagem, objetoResposta, totalRecords }. Os scripts de teste tentam ambos.\n\nMETODOS: GET para listas e retornaManifesto; POST para o resto.\n\nFLUXO: '1. Autenticar' primeiro -> token salvo em {{token}}.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "https://admin.sinir.gov.br", "type": "string" },
+    { "key": "rest_path", "value": "/api", "type": "string" },
+    { "key": "token", "value": "", "type": "string" },
+    { "key": "cpfCnpj", "value": "", "type": "string" },
+    { "key": "senha", "value": "", "type": "string" },
+    { "key": "unidade", "value": "", "type": "string" },
+    { "key": "manNumero", "value": "", "type": "string" },
+    { "key": "cdfCodigo", "value": "", "type": "string" }
+  ],
+  "auth": { "type": "bearer", "bearer": [ { "key": "token", "value": "{{token}}", "type": "string" } ] },
+  "item": [
+    {
+      "name": "1. Autenticar (POST /autenticar)",
+      "event": [ { "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('Status 200', () => pm.response.to.have.status(200));",
+        "let token = '';",
+        "try {",
+        "  const j = pm.response.json();",
+        "  const o = j.objeto || j.objetoResposta || {};",
+        "  token = (o && (o.token)) || j.token || '';",
+        "  if (j.erro === true) console.warn('Erro de autenticacao:', j.mensagem);",
+        "} catch (e) { token = pm.response.text().trim().replace(/^\"|\"$/g,''); }",
+        "if (token && !/^Bearer\\s/i.test(token)) token = 'Bearer ' + token;",
+        "if (token) { pm.collectionVariables.set('token', token); console.log('Token salvo.'); }",
+        "else { console.warn('Token nao encontrado; confira a resposta.'); }"
+      ] } } ],
+      "request": {
+        "auth": { "type": "noauth" },
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "body": { "mode": "raw", "raw": "{\n  \"cpfCnpj\": \"{{cpfCnpj}}\",\n  \"senha\": \"{{senha}}\",\n  \"unidade\": \"{{unidade}}\"\n}" },
+        "url": { "raw": "{{base_url}}{{rest_path}}/autenticar", "host": [ "{{base_url}}{{rest_path}}" ], "path": [ "autenticar" ] },
+        "description": "Gera o token (API_KEY). Corpo confirmado (apiwsLoginDTO): cpfCnpj, senha, unidade. Resposta sucesso: { erro:false, objeto:{ token, tipo:'Bearer', expiraEm }, mensagem }. /gettoken e identico."
+      }
+    },
+    {
+      "name": "2. Listas (GET)",
+      "item": [
+        { "name": "2.1 Classes (GET /retornaListaClasse)", "request": { "method": "GET", "header": [], "url": { "raw": "{{base_url}}{{rest_path}}/retornaListaClasse", "host": [ "{{base_url}}{{rest_path}}" ], "path": [ "retornaListaClasse" ] }, "description": "Retorna claCodigo + descricao das classes." } },
+        { "name": "2.2 Unidades de Medida (GET /retornaListaUnidade)", "request": { "method": "GET", "header": [], "url": { "raw": "{{base_url}}{{rest_path}}/retornaListaUnidade", "host": [ "{{base_url}}{{rest_path}}" ], "path": [ "retornaListaUnidade" ] }, "description": "Retorna uniCodigo das unidades de medida (t, kg, L, m3, unidade)." } },
+        { "name": "2.3 Tratamentos (GET /retornaListaTratamento)", "request": { "method": "GET", "header": [], "url": { "raw": "{{base_url}}{{rest_path}}/retornaListaTratamento", "host": [ "{{base_url}}{{rest_path}}" ], "path": [ "retornaListaTratamento" ] }, "description": "Retorna traCodigo dos tratamentos." } },
+        { "name": "2.4 Estados Fisicos (GET /retornaListaEstadoFisico)", "request": { "method": "GET", "header": [], "url": { "raw": "{{base_url}}{{rest_path}}/retornaListaEstadoFisico", "host": [ "{{base_url}}{{rest_path}}" ], "path": [ "retornaListaEstadoFisico" ] }, "description": "Retorna tieCodigo dos estados fisicos." } },
+        { "name": "2.5 Residuos IBAMA (GET /retornaListaResiduo)", "request": { "method": "GET", "header": [], "url": { "raw": "{{base_url}}{{rest_path}}/retornaListaResiduo", "host": [ "{{base_url}}{{rest_path}}" ], "path": [ "retornaListaResiduo" ] }, "description": "Retorna resCodigoIbama dos residuos (Lista Brasileira IN 13/2012)." } },
+        { "name": "2.6 Acondicionamentos (GET /retornaListaAcondicionamento)", "request": { "method": "GET", "header": [], "url": { "raw": "{{base_url}}{{rest_path}}/retornaListaAcondicionamento", "host": [ "{{base_url}}{{rest_path}}" ], "path": [ "retornaListaAcondicionamento" ] }, "description": "Retorna tiaCodigo dos acondicionamentos." } },
+        { "name": "2.7 Classes por Residuo (GET /retornaListaClassePorResiduo/{resCodigoIbama})", "request": { "method": "GET", "header": [], "url": { "raw": "{{base_url}}{{rest_path}}/retornaListaClassePorResiduo/:resCodigoIbama", "host": [ "{{base_url}}{{rest_path}}" ], "path": [ "retornaListaClassePorResiduo", ":resCodigoIbama" ], "variable": [ { "key": "resCodigoIbama", "value": "A001" } ] } } },
+        { "name": "2.8 Acondicionamentos por Estado Fisico (GET /retornaListaAcondicionamentoPorEstadoFisico/{tieCodigo})", "request": { "method": "GET", "header": [], "url": { "raw": "{{base_url}}{{rest_path}}/retornaListaAcondicionamentoPorEstadoFisico/:tieCodigo", "host": [ "{{base_url}}{{rest_path}}" ], "path": [ "retornaListaAcondicionamentoPorEstadoFisico", ":tieCodigo" ], "variable": [ { "key": "tieCodigo", "value": "1" } ] } } }
+      ]
+    },
+    {
+      "name": "3. Gerar MTR em Lote (POST /salvarManifestoLote)",
+      "event": [ { "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('Status 200', () => pm.response.to.have.status(200));",
+        "try {",
+        "  const j = pm.response.json();",
+        "  if (j.erroNacional === true) console.warn('erroNacional:', j.mensagemErroNacional);",
+        "  const arr = j.respostaApiwsManifestoDTO || j.objetoResposta || [];",
+        "  const first = Array.isArray(arr) ? arr[0] : arr;",
+        "  const num = first && (first.manifestoNumeroNacional || first.manNumero);",
+        "  const cod = first && first.codigoGerado;",
+        "  if (num) { pm.collectionVariables.set('manNumero', String(num)); console.log('manNumero:', num); }",
+        "  if (cod) { pm.collectionVariables.set('cdfCodigo', ''); }",
+        "} catch (e) { console.warn('Verifique a estrutura da resposta.'); }"
+      ] } } ],
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "body": { "mode": "raw", "raw": "[\n  {\n    \"possuiArmazenamentoTemporario\": false,\n    \"nomeResponsavel\": \"NOME DO RESPONSAVEL\",\n    \"gerador\": { \"cpfCnpj\": \"00000000000000\", \"unidade\": 0 },\n    \"transportador\": { \"cpfCnpj\": \"00000000000000\", \"unidade\": 0 },\n    \"destinador\": { \"cpfCnpj\": \"00000000000000\", \"unidade\": 0 },\n    \"nomeMotorista\": \"\",\n    \"placaVeiculo\": \"\",\n    \"dataExpedicao\": 1640995200000,\n    \"observacoes\": \"\",\n    \"tipoManifesto\": 0,\n    \"listaManifestoResiduos\": [\n      {\n        \"resCodigoIbama\": \"A001\",\n        \"marQuantidade\": 1500.50,\n        \"uniCodigo\": 1,\n        \"tieCodigo\": 1,\n        \"claCodigo\": 1,\n        \"tiaCodigo\": 5,\n        \"traCodigo\": 10,\n        \"marDescricaoInterna\": \"\",\n        \"marCodigoInterno\": \"\"\n      }\n    ]\n  }\n]" },
+        "url": { "raw": "{{base_url}}{{rest_path}}/salvarManifestoLote", "host": [ "{{base_url}}{{rest_path}}" ], "path": [ "salvarManifestoLote" ] },
+        "description": "Emite MTRs em lote (ARRAY de manifestos). CAMPOS CONFIRMADOS no Swagger:\n\nObrigatorios por manifesto: possuiArmazenamentoTemporario (bool), nomeResponsavel, gerador/transportador/destinador {cpfCnpj (so numeros), unidade (codigo no sistema)}, listaManifestoResiduos.\nOpcionais: armazenadorTemporario (obrigatorio se possuiArmazenamentoTemporario=true), nomeMotorista, placaVeiculo, dataExpedicao (Long, timestamp Unix em MILISSEGUNDOS), observacoes, tipoManifesto (0=Normal, 1=Estadual), simCodigo (logistica reversa).\n\nPor residuo (listaManifestoResiduos[]): resCodigoIbama (String), marQuantidade (Double), uniCodigo (unidade medida, ver /retornaListaUnidade), tieCodigo (estado fisico, ver /retornaListaEstadoFisico), claCodigo (classe, ver /retornaListaClasse), tiaCodigo (acondicionamento, ver /retornaListaAcondicionamento), traCodigo (tratamento, ver /retornaListaTratamento). Opcionais: marDescricaoInterna, marCodigoInterno. Para perigosos: marNumeroONU, marClasseRisco, marNomeEmbarque, marGrupoEmbalagem, marDensidade (esta obrigatoria se unidade for litro/m3).\n\nResposta sucesso: { erroNacional:false, respostaApiwsManifestoDTO:[{ codigoGerado, manifestoNumeroNacional, restResponseValido, restResponseMensagem }] }."
+      }
+    },
+    {
+      "name": "4. Consultar MTR (GET /retornaManifesto/{manNumero})",
+      "request": { "method": "GET", "header": [], "url": { "raw": "{{base_url}}{{rest_path}}/retornaManifesto/:manNumero", "host": [ "{{base_url}}{{rest_path}}" ], "path": [ "retornaManifesto", ":manNumero" ], "variable": [ { "key": "manNumero", "value": "{{manNumero}}" } ] }, "description": "Consulta um MTR pelo numero (GET, numero no path)." }
+    },
+    {
+      "name": "4b. Listar Manifestos (POST /listaManifesto?page&size)",
+      "request": { "method": "POST", "header": [ { "key": "Content-Type", "value": "application/json" } ], "body": { "mode": "raw", "raw": "{\n  \"dataInicial\": \"01-01-2024\",\n  \"dataFinal\": \"31-01-2024\",\n  \"tipoParceiro\": 1\n}" }, "url": { "raw": "{{base_url}}{{rest_path}}/listaManifesto?page=0&size=10", "host": [ "{{base_url}}{{rest_path}}" ], "path": [ "listaManifesto" ], "query": [ { "key": "page", "value": "0" }, { "key": "size", "value": "10" } ] }, "description": "Lista paginada. Datas no formato dd-MM-yyyy. tipoParceiro define o perfil (gerador/transportador/destinador). page e size sao query params." }
+    },
+    {
+      "name": "5. Download do MTR (POST /downloadManifesto/{manNumero})",
+      "request": { "method": "POST", "header": [ { "key": "Accept", "value": "application/pdf" } ], "url": { "raw": "{{base_url}}{{rest_path}}/downloadManifesto/:manNumero", "host": [ "{{base_url}}{{rest_path}}" ], "path": [ "downloadManifesto", ":manNumero" ], "variable": [ { "key": "manNumero", "value": "{{manNumero}}" } ] }, "description": "Baixa o PDF (application/pdf binario). POST, numero no path. Use 'Send and Download'." }
+    },
+    {
+      "name": "6. Cancelar MTR (POST /cancelarManifesto)",
+      "request": { "method": "POST", "header": [ { "key": "Content-Type", "value": "application/json" } ], "body": { "mode": "raw", "raw": "{\n  \"manNumero\": \"{{manNumero}}\",\n  \"justificativa\": \"Transporte cancelado pelo cliente. Residuos permanecerao no gerador.\"\n}" }, "url": { "raw": "{{base_url}}{{rest_path}}/cancelarManifesto", "host": [ "{{base_url}}{{rest_path}}" ], "path": [ "cancelarManifesto" ] }, "description": "Cancela um MTR. Campos confirmados: manNumero, justificativa." }
+    },
+    {
+      "name": "7. Receber MTR em Lote (POST /receberManifestoLote)",
+      "request": { "method": "POST", "header": [ { "key": "Content-Type", "value": "application/json" } ], "body": { "mode": "raw", "raw": "[\n  {\n    \"manNumero\": \"{{manNumero}}\",\n    \"dataRecebimento\": 1640995200000,\n    \"nomeMotorista\": \"\",\n    \"placaVeiculo\": \"\",\n    \"nomeResponsavelRecebimento\": \"\",\n    \"observacoes\": \"\",\n    \"listaManifestoResiduos\": [\n      {\n        \"resCodigoIbama\": \"A001\",\n        \"claCodigo\": 1,\n        \"traCodigo\": 10,\n        \"tieCodigo\": 1,\n        \"tiaCodigo\": 5,\n        \"marQuantidade\": 1500.50,\n        \"marQuantidadeRecebida\": 1500.50,\n        \"marDensidade\": 0,\n        \"marJustificativa\": \"\"\n      }\n    ]\n  }\n]" }, "url": { "raw": "{{base_url}}{{rest_path}}/receberManifestoLote", "host": [ "{{base_url}}{{rest_path}}" ], "path": [ "receberManifestoLote" ] }, "description": "Recebimento (perfil Destinador). Corpo = ARRAY (listaRecebimentoManifesto). Campos do item de residuo conforme Model do Swagger: resCodigoIbama, claCodigo, traCodigo, tieCodigo, tiaCodigo, marQuantidade, marQuantidadeRecebida, marDensidade, marJustificativa (obrigatoria se quantidade recebida divergir/zero). Para correcao de residuo ha campos *Novo (resCodigoIbamaNovo, claCodigo... ). Confira o Model completo no Swagger." }
+    },
+    {
+      "name": "8. Emitir CDF (POST /emiteCDF)",
+      "event": [ { "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('Status 200', () => pm.response.to.have.status(200));",
+        "try { const j = pm.response.json(); const o = j.objeto || j.objetoResposta || {}; if (o.cdfCodigo) { pm.collectionVariables.set('cdfCodigo', String(o.cdfCodigo)); console.log('cdfCodigo:', o.cdfCodigo); } } catch(e){}"
+      ] } } ],
+      "request": { "method": "POST", "header": [ { "key": "Content-Type", "value": "application/json" } ], "body": { "mode": "raw", "raw": "{\n  \"listaManifestos\": [ \"{{manNumero}}\" ],\n  \"dataEmissao\": 1640995200000,\n  \"nomeResponsavel\": \"NOME DO RESPONSAVEL TECNICO\",\n  \"observacoes\": \"Residuos tratados conforme licenca ambiental\"\n}" }, "url": { "raw": "{{base_url}}{{rest_path}}/emiteCDF", "host": [ "{{base_url}}{{rest_path}}" ], "path": [ "emiteCDF" ] }, "description": "Emite CDF (perfil Destinador). Campos confirmados: listaManifestos (array de numeros de MTR), dataEmissao (timestamp ms), nomeResponsavel, observacoes. So MTRs com recebimento confirmado geram CDF. Resposta: { erro:false, objeto:{ cdfCodigo, cdfNumero, dataEmissao, status }, mensagem }." }
+    },
+    {
+      "name": "8b. Download do CDF (POST /downloadCertificado/{cdfCodigo})",
+      "request": { "method": "POST", "header": [ { "key": "Accept", "value": "application/pdf" } ], "url": { "raw": "{{base_url}}{{rest_path}}/downloadCertificado/:cdfCodigo?formato=pdf", "host": [ "{{base_url}}{{rest_path}}" ], "path": [ "downloadCertificado", ":cdfCodigo" ], "query": [ { "key": "formato", "value": "pdf" } ], "variable": [ { "key": "cdfCodigo", "value": "{{cdfCodigo}}" } ] }, "description": "Baixa o CDF. Param 'formato' opcional: pdf (padrao) ou xml. POST, codigo no path." }
+    },
+    {
+      "name": "9. Solicitar Alteracao de Recebimento (POST /alteraRecebimento)",
+      "request": { "method": "POST", "header": [ { "key": "Content-Type", "value": "application/json" } ], "body": { "mode": "raw", "raw": "{\n  \"manNumero\": \"{{manNumero}}\",\n  \"justificativa\": \"Identificada divergencia na pesagem - peso real inferior ao declarado\",\n  \"listaResiduosAlterados\": [\n    {\n      \"resCodigoIbama\": \"A001\",\n      \"novaQuantidade\": 1450.00,\n      \"uniCodigo\": 1,\n      \"observacoes\": \"Perda identificada durante conferencia\"\n    }\n  ]\n}" }, "url": { "raw": "{{base_url}}{{rest_path}}/alteraRecebimento", "host": [ "{{base_url}}{{rest_path}}" ], "path": [ "alteraRecebimento" ] }, "description": "Destinador solicita alteracao de recebimento. Campos confirmados: manNumero, justificativa (obrigatoria), listaResiduosAlterados[{resCodigoIbama, novaQuantidade, uniCodigo, observacoes}]. Requer aceite do gerador." }
+    },
+    {
+      "name": "10. Aceitar/Rejeitar Alteracao (POST /aceiteAlteracaoRecebimento)",
+      "request": { "method": "POST", "header": [ { "key": "Content-Type", "value": "application/json" } ], "body": { "mode": "raw", "raw": "{\n  \"manNumero\": \"{{manNumero}}\",\n  \"aceite\": true,\n  \"observacoes\": \"Alteracao aceita conforme justificativa apresentada pelo destinador\"\n}" }, "url": { "raw": "{{base_url}}{{rest_path}}/aceiteAlteracaoRecebimento", "host": [ "{{base_url}}{{rest_path}}" ], "path": [ "aceiteAlteracaoRecebimento" ] }, "description": "Gerador aceita/rejeita alteracao. Campos confirmados: manNumero, aceite (boolean true/false), observacoes. Decisao definitiva." }
+    }
+  ]
+}

@@ -1,0 +1,1575 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "SINIR MTR Nacional - API Web Service (consolidada)",
+    "version": "1.0.0-consolidada",
+    "description": "Especificacao consolidada da API do SINIR MTR Nacional, a partir do Manual de Integracao Web Service MTR-NACIONAL, do Swagger oficial (admin.sinir.gov.br/api) e de respostas reais coletadas via 'Try it out'.\n\nAutenticacao: POST /autenticar (ou /gettoken) com { cpfCnpj, senha, unidade }. A resposta traz o token; envie-o em todas as demais chamadas no header Authorization: Bearer <token>.\n\nEnvelope de resposta padrao: { erro, mensagem, objetoResposta, totalRecords }.\n\nOs endpoints de lista incluem, neste documento, os VALORES REAIS retornados em producao (enums e exemplos), exceto /retornaListaClassePorResiduo, que depende de cada um dos 895 resCodigoIbama e nao foi enumerado."
+  },
+  "servers": [
+    {
+      "url": "https://admin.sinir.gov.br/api",
+      "description": "Producao"
+    },
+    {
+      "url": "https://homolog-admin.sinir.gov.br/apiws/rest",
+      "description": "Homologacao (confirmar disponibilidade com o SINIR)"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Autenticacao"
+    },
+    {
+      "name": "Listas"
+    },
+    {
+      "name": "Manifesto"
+    },
+    {
+      "name": "Certificado"
+    },
+    {
+      "name": "Recebimento"
+    },
+    {
+      "name": "Logistica Reversa"
+    }
+  ],
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "paths": {
+    "/autenticar": {
+      "post": {
+        "tags": [
+          "Autenticacao"
+        ],
+        "summary": "Gerar Token de Acesso (API_KEY)",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Token gerado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LoginResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Credenciais invalidas"
+          },
+          "403": {
+            "description": "Acesso negado"
+          },
+          "404": {
+            "description": "Usuario nao encontrado"
+          }
+        }
+      }
+    },
+    "/gettoken": {
+      "post": {
+        "tags": [
+          "Autenticacao"
+        ],
+        "summary": "Obter Token de Acesso (identico a /autenticar)",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Token gerado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LoginResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/retornaListaClasse": {
+      "get": {
+        "tags": [
+          "Listas"
+        ],
+        "summary": "Listar Classes de Residuos",
+        "responses": {
+          "200": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "erro": {
+                      "type": "boolean",
+                      "example": false
+                    },
+                    "mensagem": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "totalRecords": {
+                      "type": "integer"
+                    },
+                    "objetoResposta": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Classe"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Nao autenticado / token expirado"
+          }
+        }
+      }
+    },
+    "/retornaListaUnidade": {
+      "get": {
+        "tags": [
+          "Listas"
+        ],
+        "summary": "Listar Unidades de Medida",
+        "responses": {
+          "200": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "erro": {
+                      "type": "boolean",
+                      "example": false
+                    },
+                    "mensagem": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "totalRecords": {
+                      "type": "integer"
+                    },
+                    "objetoResposta": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Unidade"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Nao autenticado / token expirado"
+          }
+        }
+      }
+    },
+    "/retornaListaTratamento": {
+      "get": {
+        "tags": [
+          "Listas"
+        ],
+        "summary": "Listar Tipos de Tratamento",
+        "responses": {
+          "200": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "erro": {
+                      "type": "boolean",
+                      "example": false
+                    },
+                    "mensagem": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "totalRecords": {
+                      "type": "integer"
+                    },
+                    "objetoResposta": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Tratamento"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Nao autenticado / token expirado"
+          }
+        }
+      }
+    },
+    "/retornaListaEstadoFisico": {
+      "get": {
+        "tags": [
+          "Listas"
+        ],
+        "summary": "Listar Estados Fisicos",
+        "responses": {
+          "200": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "erro": {
+                      "type": "boolean",
+                      "example": false
+                    },
+                    "mensagem": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "totalRecords": {
+                      "type": "integer"
+                    },
+                    "objetoResposta": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/EstadoFisico"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Nao autenticado / token expirado"
+          }
+        }
+      }
+    },
+    "/retornaListaResiduo": {
+      "get": {
+        "tags": [
+          "Listas"
+        ],
+        "summary": "Listar Residuos IBAMA (895 itens)",
+        "responses": {
+          "200": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "erro": {
+                      "type": "boolean",
+                      "example": false
+                    },
+                    "mensagem": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "totalRecords": {
+                      "type": "integer"
+                    },
+                    "objetoResposta": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Residuo"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Nao autenticado / token expirado"
+          }
+        }
+      }
+    },
+    "/retornaListaAcondicionamento": {
+      "get": {
+        "tags": [
+          "Listas"
+        ],
+        "summary": "Listar Tipos de Acondicionamento",
+        "responses": {
+          "200": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "erro": {
+                      "type": "boolean",
+                      "example": false
+                    },
+                    "mensagem": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "totalRecords": {
+                      "type": "integer"
+                    },
+                    "objetoResposta": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Acondicionamento"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Nao autenticado / token expirado"
+          }
+        }
+      }
+    },
+    "/retornaListaClassePorResiduo/{resCodigoIbama}": {
+      "get": {
+        "tags": [
+          "Listas"
+        ],
+        "summary": "Listar Classes validas por Residuo",
+        "description": "Depende do resCodigoIbama (895 valores possiveis); nao enumerado neste documento.",
+        "parameters": [
+          {
+            "name": "resCodigoIbama",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "150202(*)"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "erro": {
+                      "type": "boolean",
+                      "example": false
+                    },
+                    "mensagem": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "totalRecords": {
+                      "type": "integer"
+                    },
+                    "objetoResposta": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/ClassePorResiduo"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Nao autenticado / token expirado"
+          }
+        }
+      }
+    },
+    "/retornaListaAcondicionamentoPorEstadoFisico/{tieCodigo}": {
+      "get": {
+        "tags": [
+          "Listas"
+        ],
+        "summary": "Listar Acondicionamentos validos por Estado Fisico",
+        "parameters": [
+          {
+            "name": "tieCodigo",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "example": 4
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "erro": {
+                      "type": "boolean",
+                      "example": false
+                    },
+                    "mensagem": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "totalRecords": {
+                      "type": "integer"
+                    },
+                    "objetoResposta": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Acondicionamento"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Nao autenticado / token expirado"
+          }
+        }
+      }
+    },
+    "/salvarManifestoLote": {
+      "post": {
+        "tags": [
+          "Manifesto"
+        ],
+        "summary": "Gerar Manifestos (MTR) em Lote",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/ManifestoLoteItem"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Manifestos processados",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ManifestoLoteResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/receberManifestoLote": {
+      "post": {
+        "tags": [
+          "Recebimento"
+        ],
+        "summary": "Receber Manifestos em Lote",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/RecebimentoLoteItem"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Recebimento processado"
+          }
+        }
+      }
+    },
+    "/retornaManifesto/{manNumero}": {
+      "get": {
+        "tags": [
+          "Manifesto"
+        ],
+        "summary": "Consultar Manifesto por Numero",
+        "parameters": [
+          {
+            "name": "manNumero",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "00001"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Dados do manifesto"
+          }
+        }
+      }
+    },
+    "/listaManifesto": {
+      "post": {
+        "tags": [
+          "Manifesto"
+        ],
+        "summary": "Listar Manifestos (paginado)",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 0
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 10
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ListaManifestoRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Lista paginada"
+          }
+        }
+      }
+    },
+    "/downloadManifesto/{manNumero}": {
+      "post": {
+        "tags": [
+          "Manifesto"
+        ],
+        "summary": "Download do PDF do Manifesto",
+        "parameters": [
+          {
+            "name": "manNumero",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "00001"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "PDF binario",
+            "content": {
+              "application/pdf": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/cancelarManifesto": {
+      "post": {
+        "tags": [
+          "Manifesto"
+        ],
+        "summary": "Cancelar Manifesto (MTR)",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CancelarManifestoRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Cancelado"
+          }
+        }
+      }
+    },
+    "/alteraRecebimento": {
+      "post": {
+        "tags": [
+          "Recebimento"
+        ],
+        "summary": "Solicitar Alteracao de Recebimento",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AlteraRecebimentoRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Solicitacao registrada"
+          }
+        }
+      }
+    },
+    "/aceiteAlteracaoRecebimento": {
+      "post": {
+        "tags": [
+          "Recebimento"
+        ],
+        "summary": "Aceitar/Rejeitar Alteracao de Recebimento",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AceiteAlteracaoRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Decisao registrada"
+          }
+        }
+      }
+    },
+    "/emiteCDF": {
+      "post": {
+        "tags": [
+          "Certificado"
+        ],
+        "summary": "Emitir Certificado de Destinacao Final (CDF)",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmiteCDFRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "CDF emitido",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmiteCDFResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/downloadCertificado/{cdfCodigo}": {
+      "post": {
+        "tags": [
+          "Certificado"
+        ],
+        "summary": "Download do CDF (PDF/XML)",
+        "parameters": [
+          {
+            "name": "cdfCodigo",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "formato",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "pdf",
+                "xml"
+              ],
+              "default": "pdf"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Arquivo do CDF",
+            "content": {
+              "application/pdf": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "schemas": {
+      "LoginRequest": {
+        "type": "object",
+        "required": [
+          "cpfCnpj",
+          "senha",
+          "unidade"
+        ],
+        "properties": {
+          "cpfCnpj": {
+            "type": "string",
+            "description": "CPF/CNPJ do usuario, apenas numeros",
+            "example": "12345678000190"
+          },
+          "senha": {
+            "type": "string",
+            "example": "suaSenha"
+          },
+          "unidade": {
+            "type": "string",
+            "description": "Codigo da unidade no sistema",
+            "example": "1001"
+          }
+        }
+      },
+      "LoginResponse": {
+        "type": "object",
+        "properties": {
+          "erro": {
+            "type": "boolean",
+            "example": false
+          },
+          "mensagem": {
+            "type": "string",
+            "example": "Autenticado com sucesso"
+          },
+          "objeto": {
+            "type": "object",
+            "properties": {
+              "token": {
+                "type": "string",
+                "example": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+              },
+              "tipo": {
+                "type": "string",
+                "example": "Bearer"
+              },
+              "expiraEm": {
+                "type": "integer",
+                "description": "Validade do token em segundos",
+                "example": 3600
+              }
+            }
+          }
+        }
+      },
+      "Unidade": {
+        "type": "object",
+        "properties": {
+          "uniCodigo": {
+            "type": "integer",
+            "enum": [
+              21,
+              20,
+              2,
+              3,
+              1
+            ]
+          },
+          "uniDescricao": {
+            "type": "string"
+          },
+          "uniSigla": {
+            "type": "string"
+          }
+        },
+        "example": {
+          "uniCodigo": 21,
+          "uniDescricao": "Litro",
+          "uniSigla": "Lt"
+        }
+      },
+      "EstadoFisico": {
+        "type": "object",
+        "properties": {
+          "tieCodigo": {
+            "type": "integer",
+            "enum": [
+              3,
+              1,
+              2,
+              4
+            ]
+          },
+          "tieDescricao": {
+            "type": "string"
+          }
+        },
+        "example": {
+          "tieCodigo": 3,
+          "tieDescricao": "GASOSO"
+        }
+      },
+      "Classe": {
+        "type": "object",
+        "properties": {
+          "claCodigo": {
+            "type": "integer",
+            "enum": [
+              1,
+              43,
+              42,
+              2,
+              11,
+              12,
+              13,
+              14,
+              21,
+              22,
+              23,
+              24,
+              25,
+              41,
+              32,
+              33,
+              34,
+              35
+            ]
+          },
+          "claDescricao": {
+            "type": "string"
+          },
+          "claResolucao": {
+            "type": "string"
+          }
+        },
+        "example": {
+          "claCodigo": 1,
+          "claDescricao": "CLASSE I",
+          "claResolucao": "NBR 10.004"
+        }
+      },
+      "Tratamento": {
+        "type": "object",
+        "properties": {
+          "traCodigo": {
+            "type": "integer",
+            "enum": [
+              51,
+              4,
+              17,
+              52,
+              25,
+              30,
+              27,
+              31,
+              32,
+              29,
+              73,
+              50,
+              60,
+              33,
+              24,
+              28,
+              34,
+              36,
+              72,
+              38,
+              39,
+              26,
+              40,
+              53,
+              41,
+              42,
+              43,
+              45,
+              44,
+              23,
+              49,
+              46,
+              61,
+              47,
+              48
+            ]
+          },
+          "traDescricao": {
+            "type": "string"
+          }
+        },
+        "example": {
+          "traCodigo": 51,
+          "traDescricao": "Aterro de Reservação - RCC"
+        }
+      },
+      "Acondicionamento": {
+        "type": "object",
+        "properties": {
+          "tiaCodigo": {
+            "type": "integer",
+            "enum": [
+              3,
+              4,
+              5,
+              8,
+              9,
+              11,
+              13,
+              23,
+              21,
+              22,
+              24,
+              25,
+              2,
+              14,
+              26
+            ]
+          },
+          "tiaDescricao": {
+            "type": "string"
+          }
+        },
+        "example": {
+          "tiaCodigo": 3,
+          "tiaDescricao": "CONTEINER"
+        }
+      },
+      "Residuo": {
+        "type": "object",
+        "properties": {
+          "resCodigoIbama": {
+            "type": "string",
+            "description": "Codigo IBAMA (Lista Brasileira de Residuos). (*) indica residuo perigoso."
+          },
+          "resDescricao": {
+            "type": "string"
+          }
+        },
+        "example": {
+          "resCodigoIbama": "150202(*)",
+          "resDescricao": "Absorventes, materiais filtrantes (incluindo filtros de óleo não anteriormente especificados), panos de limpeza e vestuário de proteção, contaminados por substâncias perigosas"
+        }
+      },
+      "ClassePorResiduo": {
+        "type": "object",
+        "properties": {
+          "claCodigo": {
+            "type": "integer"
+          },
+          "claDescricao": {
+            "type": "string"
+          },
+          "claResolucao": {
+            "type": "string"
+          }
+        }
+      },
+      "Parceiro": {
+        "type": "object",
+        "required": [
+          "cpfCnpj",
+          "unidade"
+        ],
+        "properties": {
+          "cpfCnpj": {
+            "type": "string",
+            "description": "Apenas numeros",
+            "example": "12345678000190"
+          },
+          "unidade": {
+            "type": "integer",
+            "description": "Codigo da unidade no sistema",
+            "example": 1001
+          }
+        }
+      },
+      "ManifestoResiduo": {
+        "type": "object",
+        "required": [
+          "resCodigoIbama",
+          "marQuantidade",
+          "uniCodigo",
+          "tieCodigo",
+          "claCodigo",
+          "tiaCodigo",
+          "traCodigo"
+        ],
+        "properties": {
+          "resCodigoIbama": {
+            "type": "string",
+            "example": "A001",
+            "description": "Ver /retornaListaResiduo"
+          },
+          "marQuantidade": {
+            "type": "number",
+            "format": "double",
+            "example": 1500.5
+          },
+          "uniCodigo": {
+            "type": "integer",
+            "enum": [
+              21,
+              20,
+              2,
+              3,
+              1
+            ],
+            "description": "Unidade de medida. Ver /retornaListaUnidade",
+            "example": 2
+          },
+          "tieCodigo": {
+            "type": "integer",
+            "enum": [
+              3,
+              1,
+              2,
+              4
+            ],
+            "description": "Estado fisico. Ver /retornaListaEstadoFisico",
+            "example": 4
+          },
+          "claCodigo": {
+            "type": "integer",
+            "enum": [
+              1,
+              43,
+              42,
+              2,
+              11,
+              12,
+              13,
+              14,
+              21,
+              22,
+              23,
+              24,
+              25,
+              41,
+              32,
+              33,
+              34,
+              35
+            ],
+            "description": "Classe. Ver /retornaListaClasse",
+            "example": 1
+          },
+          "tiaCodigo": {
+            "type": "integer",
+            "enum": [
+              3,
+              4,
+              5,
+              8,
+              9,
+              11,
+              13,
+              23,
+              21,
+              22,
+              24,
+              25,
+              2,
+              14,
+              26
+            ],
+            "description": "Acondicionamento. Ver /retornaListaAcondicionamento",
+            "example": 5
+          },
+          "traCodigo": {
+            "type": "integer",
+            "enum": [
+              51,
+              4,
+              17,
+              52,
+              25,
+              30,
+              27,
+              31,
+              32,
+              29,
+              73,
+              50,
+              60,
+              33,
+              24,
+              28,
+              34,
+              36,
+              72,
+              38,
+              39,
+              26,
+              40,
+              53,
+              41,
+              42,
+              43,
+              45,
+              44,
+              23,
+              49,
+              46,
+              61,
+              47,
+              48
+            ],
+            "description": "Tratamento. Ver /retornaListaTratamento",
+            "example": 4
+          },
+          "marDensidade": {
+            "type": "number",
+            "format": "double",
+            "nullable": true,
+            "description": "Obrigatorio quando uniCodigo for Litro (21) ou M3 (20)"
+          },
+          "marDescricaoInterna": {
+            "type": "string",
+            "nullable": true
+          },
+          "marCodigoInterno": {
+            "type": "string",
+            "nullable": true
+          },
+          "marNumeroONU": {
+            "type": "string",
+            "nullable": true,
+            "description": "Obrigatorio para residuo perigoso"
+          },
+          "marClasseRisco": {
+            "type": "string",
+            "nullable": true,
+            "description": "Obrigatorio para residuo perigoso"
+          },
+          "marNomeEmbarque": {
+            "type": "string",
+            "nullable": true,
+            "description": "Obrigatorio para residuo perigoso"
+          },
+          "marGrupoEmbalagem": {
+            "type": "string",
+            "nullable": true,
+            "description": "Obrigatorio para residuo perigoso"
+          }
+        }
+      },
+      "ManifestoLoteItem": {
+        "type": "object",
+        "required": [
+          "possuiArmazenamentoTemporario",
+          "nomeResponsavel",
+          "gerador",
+          "transportador",
+          "destinador",
+          "listaManifestoResiduos"
+        ],
+        "properties": {
+          "possuiArmazenamentoTemporario": {
+            "type": "boolean",
+            "example": false
+          },
+          "nomeResponsavel": {
+            "type": "string",
+            "example": "Joao da Silva"
+          },
+          "gerador": {
+            "$ref": "#/components/schemas/Parceiro"
+          },
+          "transportador": {
+            "$ref": "#/components/schemas/Parceiro"
+          },
+          "destinador": {
+            "$ref": "#/components/schemas/Parceiro"
+          },
+          "armazenadorTemporario": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Parceiro"
+              }
+            ],
+            "nullable": true,
+            "description": "Obrigatorio se possuiArmazenamentoTemporario=true"
+          },
+          "nomeMotorista": {
+            "type": "string",
+            "nullable": true,
+            "example": "Pedro Santos"
+          },
+          "placaVeiculo": {
+            "type": "string",
+            "nullable": true,
+            "example": "ABC1D23"
+          },
+          "dataExpedicao": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Timestamp Unix em MILISSEGUNDOS. Nao anterior a data atual.",
+            "example": 1640995200000
+          },
+          "observacoes": {
+            "type": "string",
+            "nullable": true
+          },
+          "tipoManifesto": {
+            "type": "integer",
+            "description": "0=Normal, 1=Estadual",
+            "example": 0
+          },
+          "simCodigo": {
+            "type": "integer",
+            "nullable": true,
+            "description": "Codigo do sistema de logistica reversa, se aplicavel"
+          },
+          "listaManifestoResiduos": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ManifestoResiduo"
+            }
+          }
+        }
+      },
+      "ManifestoLoteResponse": {
+        "type": "object",
+        "properties": {
+          "erroNacional": {
+            "type": "boolean",
+            "example": false
+          },
+          "mensagemErroNacional": {
+            "type": "string",
+            "nullable": true
+          },
+          "respostaApiwsManifestoDTO": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "codigoGerado": {
+                  "type": "integer",
+                  "example": 12345
+                },
+                "manifestoNumeroNacional": {
+                  "type": "string",
+                  "example": "00001"
+                },
+                "restResponseValido": {
+                  "type": "boolean"
+                },
+                "restResponseMensagem": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "CancelarManifestoRequest": {
+        "type": "object",
+        "required": [
+          "manNumero",
+          "justificativa"
+        ],
+        "properties": {
+          "manNumero": {
+            "type": "string",
+            "example": "00001"
+          },
+          "justificativa": {
+            "type": "string",
+            "example": "Transporte cancelado pelo cliente."
+          }
+        }
+      },
+      "RecebimentoResiduo": {
+        "type": "object",
+        "properties": {
+          "resCodigoIbama": {
+            "type": "string"
+          },
+          "claCodigo": {
+            "type": "integer"
+          },
+          "traCodigo": {
+            "type": "integer"
+          },
+          "tieCodigo": {
+            "type": "integer"
+          },
+          "tiaCodigo": {
+            "type": "integer"
+          },
+          "marQuantidade": {
+            "type": "number",
+            "format": "double"
+          },
+          "marQuantidadeRecebida": {
+            "type": "number",
+            "format": "double"
+          },
+          "marDensidade": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "marJustificativa": {
+            "type": "string",
+            "nullable": true,
+            "description": "Obrigatoria em caso de divergencia/recusa"
+          }
+        }
+      },
+      "RecebimentoLoteItem": {
+        "type": "object",
+        "required": [
+          "manNumero",
+          "dataRecebimento",
+          "listaManifestoResiduos"
+        ],
+        "properties": {
+          "manNumero": {
+            "type": "string"
+          },
+          "dataRecebimento": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Timestamp Unix (ms)"
+          },
+          "nomeMotorista": {
+            "type": "string",
+            "nullable": true
+          },
+          "placaVeiculo": {
+            "type": "string",
+            "nullable": true
+          },
+          "nomeResponsavelRecebimento": {
+            "type": "string"
+          },
+          "observacoes": {
+            "type": "string",
+            "nullable": true
+          },
+          "listaManifestoResiduos": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RecebimentoResiduo"
+            }
+          }
+        }
+      },
+      "EmiteCDFRequest": {
+        "type": "object",
+        "required": [
+          "listaManifestos",
+          "dataEmissao",
+          "nomeResponsavel"
+        ],
+        "properties": {
+          "listaManifestos": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "00001",
+              "MTR-2024-00002"
+            ]
+          },
+          "dataEmissao": {
+            "type": "integer",
+            "format": "int64",
+            "example": 1640995200000
+          },
+          "nomeResponsavel": {
+            "type": "string",
+            "example": "Carlos Oliveira"
+          },
+          "observacoes": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "EmiteCDFResponse": {
+        "type": "object",
+        "properties": {
+          "erro": {
+            "type": "boolean"
+          },
+          "objeto": {
+            "type": "object",
+            "properties": {
+              "cdfCodigo": {
+                "type": "integer",
+                "example": 12345
+              },
+              "cdfNumero": {
+                "type": "string",
+                "example": "CDF-2024-00001"
+              },
+              "dataEmissao": {
+                "type": "string",
+                "example": "31/12/2024"
+              },
+              "status": {
+                "type": "string",
+                "example": "EMITIDO"
+              }
+            }
+          },
+          "mensagem": {
+            "type": "string"
+          }
+        }
+      },
+      "AlteraRecebimentoRequest": {
+        "type": "object",
+        "required": [
+          "manNumero",
+          "justificativa"
+        ],
+        "properties": {
+          "manNumero": {
+            "type": "string",
+            "example": "00001"
+          },
+          "justificativa": {
+            "type": "string"
+          },
+          "listaResiduosAlterados": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "resCodigoIbama": {
+                  "type": "string"
+                },
+                "novaQuantidade": {
+                  "type": "number",
+                  "format": "double"
+                },
+                "uniCodigo": {
+                  "type": "integer"
+                },
+                "observacoes": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          }
+        }
+      },
+      "AceiteAlteracaoRequest": {
+        "type": "object",
+        "required": [
+          "manNumero",
+          "aceite"
+        ],
+        "properties": {
+          "manNumero": {
+            "type": "string",
+            "example": "00001"
+          },
+          "aceite": {
+            "type": "boolean",
+            "example": true
+          },
+          "observacoes": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "ListaManifestoRequest": {
+        "type": "object",
+        "properties": {
+          "dataInicial": {
+            "type": "string",
+            "description": "Formato dd-MM-yyyy",
+            "example": "01-01-2024"
+          },
+          "dataFinal": {
+            "type": "string",
+            "description": "Formato dd-MM-yyyy",
+            "example": "31-01-2024"
+          },
+          "tipoParceiro": {
+            "type": "integer",
+            "example": 1
+          }
+        }
+      }
+    }
+  }
+}

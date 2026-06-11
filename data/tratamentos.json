@@ -1,0 +1,142 @@
+[
+  {
+    "traCodigo": 51,
+    "traDescricao": "Aterro de Reservação - RCC"
+  },
+  {
+    "traCodigo": 4,
+    "traDescricao": "Aterro Resíduos Classe I"
+  },
+  {
+    "traCodigo": 17,
+    "traDescricao": "Aterro Resíduos Classes  IIA e IIB"
+  },
+  {
+    "traCodigo": 52,
+    "traDescricao": "Aterro Sanitário - RSU"
+  },
+  {
+    "traCodigo": 25,
+    "traDescricao": "Autoclave"
+  },
+  {
+    "traCodigo": 30,
+    "traDescricao": "Barragem de Rejeitos"
+  },
+  {
+    "traCodigo": 27,
+    "traDescricao": "Biodigestão"
+  },
+  {
+    "traCodigo": 31,
+    "traDescricao": "Biometanização"
+  },
+  {
+    "traCodigo": 32,
+    "traDescricao": "Biorremediação"
+  },
+  {
+    "traCodigo": 29,
+    "traDescricao": "Blendagem para Coprocessamento"
+  },
+  {
+    "traCodigo": 73,
+    "traDescricao": "Blendagem para Incineração"
+  },
+  {
+    "traCodigo": 50,
+    "traDescricao": "Compostagem"
+  },
+  {
+    "traCodigo": 60,
+    "traDescricao": "Coprocessamento"
+  },
+  {
+    "traCodigo": 33,
+    "traDescricao": "Desativação de Fosfina"
+  },
+  {
+    "traCodigo": 24,
+    "traDescricao": "Descontaminação de Lâmpadas"
+  },
+  {
+    "traCodigo": 28,
+    "traDescricao": "Desmontagem de Veículos"
+  },
+  {
+    "traCodigo": 34,
+    "traDescricao": "Disposição em Cava de Mineração"
+  },
+  {
+    "traCodigo": 36,
+    "traDescricao": "Estação de Transbordo - RSU"
+  },
+  {
+    "traCodigo": 72,
+    "traDescricao": "Fertirrigação"
+  },
+  {
+    "traCodigo": 38,
+    "traDescricao": "Fins Didáticos/Pesquisa"
+  },
+  {
+    "traCodigo": 39,
+    "traDescricao": "Gaseificação"
+  },
+  {
+    "traCodigo": 26,
+    "traDescricao": "Incineração"
+  },
+  {
+    "traCodigo": 40,
+    "traDescricao": "Microondas"
+  },
+  {
+    "traCodigo": 53,
+    "traDescricao": "Outros"
+  },
+  {
+    "traCodigo": 41,
+    "traDescricao": "Pilha de Estéril"
+  },
+  {
+    "traCodigo": 42,
+    "traDescricao": "Pirólise"
+  },
+  {
+    "traCodigo": 43,
+    "traDescricao": "Reciclagem"
+  },
+  {
+    "traCodigo": 45,
+    "traDescricao": "Recuperação Energética"
+  },
+  {
+    "traCodigo": 44,
+    "traDescricao": "Rerrefino"
+  },
+  {
+    "traCodigo": 23,
+    "traDescricao": "Tratamento de Efluentes"
+  },
+  {
+    "traCodigo": 49,
+    "traDescricao": "Tratamento Térmico - outros"
+  },
+  {
+    "traCodigo": 46,
+    "traDescricao": "Triagem com Armazenamento"
+  },
+  {
+    "traCodigo": 61,
+    "traDescricao": "Triagem e Transbordo"
+  },
+  {
+    "traCodigo": 47,
+    "traDescricao": "Uso Agrícola"
+  },
+  {
+    "traCodigo": 48,
+    "traDescricao": "Uso Alimentação Animal"
+  }
+]

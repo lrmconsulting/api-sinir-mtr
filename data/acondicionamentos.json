@@ -1,0 +1,62 @@
+[
+  {
+    "tiaCodigo": 3,
+    "tiaDescricao": "CONTEINER"
+  },
+  {
+    "tiaCodigo": 4,
+    "tiaDescricao": "CAÇAMBA ABERTA"
+  },
+  {
+    "tiaCodigo": 5,
+    "tiaDescricao": "CAÇAMBA FECHADA"
+  },
+  {
+    "tiaCodigo": 8,
+    "tiaDescricao": "GRANEL"
+  },
+  {
+    "tiaCodigo": 9,
+    "tiaDescricao": "TAMBOR"
+  },
+  {
+    "tiaCodigo": 11,
+    "tiaDescricao": "TANQUE"
+  },
+  {
+    "tiaCodigo": 13,
+    "tiaDescricao": "OUTROS"
+  },
+  {
+    "tiaCodigo": 23,
+    "tiaDescricao": "CILINDRO"
+  },
+  {
+    "tiaCodigo": 21,
+    "tiaDescricao": "CAIXA"
+  },
+  {
+    "tiaCodigo": 22,
+    "tiaDescricao": "CAIXA DE PAPELÃO"
+  },
+  {
+    "tiaCodigo": 24,
+    "tiaDescricao": "FARDO"
+  },
+  {
+    "tiaCodigo": 25,
+    "tiaDescricao": "PALETE"
+  },
+  {
+    "tiaCodigo": 2,
+    "tiaDescricao": "SACO PLÁSTICO"
+  },
+  {
+    "tiaCodigo": 14,
+    "tiaDescricao": "BOMBONA PLÁSTICA"
+  },
+  {
+    "tiaCodigo": 26,
+    "tiaDescricao": "BIG BAG"
+  }
+]
